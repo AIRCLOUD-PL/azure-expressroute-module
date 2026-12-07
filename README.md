@@ -4,7 +4,7 @@
 
 # azure-expressroute-module
 
-**Azure ExpressRoute Terraform module — parameterised, azurerm 4.x, CI-validated.**
+**Azure ExpressRoute Terraform module — parameterised, azurerm 5.x, CI-validated.**
 
 [![CI](https://github.com/AIRCLOUD-PL/azure-expressroute-module/actions/workflows/ci.yml/badge.svg)](https://github.com/AIRCLOUD-PL/azure-expressroute-module/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -31,7 +31,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "expressroute" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-expressroute-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-expressroute-module.git?ref=v2.0.0"
 
   # required inputs
   bandwidth_in_mbps     = 0
@@ -49,7 +49,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "expressroute" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-expressroute-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-expressroute-module.git?ref=v2.0.0"
 
   resource_group_name   = "rg-expressroute"
   location             = "westeurope"
@@ -82,7 +82,7 @@ module "expressroute" {
 
 ```hcl
 module "expressroute" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-expressroute-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-expressroute-module.git?ref=v2.0.0"
 
   resource_group_name   = "rg-expressroute"
   location             = "westeurope"
@@ -245,15 +245,15 @@ Tests cover:
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 5.0 |
 
 ## Modules
 
@@ -262,7 +262,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_express_route_circuit.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/express_route_circuit) | resource |
 | [azurerm_express_route_circuit_authorization.authorizations](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/express_route_circuit_authorization) | resource |
 | [azurerm_express_route_circuit_connection.connections](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/express_route_circuit_connection) | resource |
@@ -284,7 +284,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_allow_classic_operations"></a> [allow\_classic\_operations](#input\_allow\_classic\_operations) | Allow classic operations | `bool` | `false` | no |
 | <a name="input_bandwidth_in_mbps"></a> [bandwidth\_in\_mbps](#input\_bandwidth\_in\_mbps) | Bandwidth of the circuit in Mbps | `number` | n/a | yes |
 | <a name="input_circuit_authorizations"></a> [circuit\_authorizations](#input\_circuit\_authorizations) | Circuit authorization configurations | <pre>map(object({<br/>    name = string<br/>  }))</pre> | `{}` | no |
@@ -316,7 +316,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_circuit_authorization_keys"></a> [circuit\_authorization\_keys](#output\_circuit\_authorization\_keys) | Authorization keys for circuit connections |
 | <a name="output_circuit_connection_ids"></a> [circuit\_connection\_ids](#output\_circuit\_connection\_ids) | IDs of the circuit connections |
 | <a name="output_expressroute_circuit_id"></a> [expressroute\_circuit\_id](#output\_expressroute\_circuit\_id) | ID of the ExpressRoute circuit |
